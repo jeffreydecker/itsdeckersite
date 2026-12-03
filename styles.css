@@ -417,33 +417,6 @@ li {
   margin-bottom: 0.45rem;
 }
 
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  padding: 0.3rem 0.7rem;
-  border-radius: 999px;
-  background: var(--sticker);
-  color: var(--sticker-ink);
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  margin-bottom: 1.1rem;
-}
-
-.section-label {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 0.35rem;
-}
-
 .section-head {
   display: flex;
   flex-wrap: wrap;
@@ -583,22 +556,6 @@ li {
   display: block;
 }
 
-.portrait-tag {
-  position: absolute;
-  bottom: -12px;
-  left: 16px;
-  background: var(--surface);
-  color: var(--text);
-  border: 1px solid var(--border-strong);
-  border-radius: 999px;
-  padding: 0.28rem 0.75rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  box-shadow: var(--shadow-sm);
-  transform: rotate(-2deg);
-}
-
 /* Main sections */
 .section {
   padding: 3.25rem 0;
@@ -635,8 +592,7 @@ li {
 
 .app-card-top {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
+  align-items: center;
   gap: 1rem;
 }
 
@@ -667,22 +623,11 @@ li {
   height: auto;
   display: block;
 }
-
-.status-pill {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 700;
-  padding: 0.25rem 0.65rem;
-  border-radius: 999px;
-  background: var(--surface-subtle);
-  color: var(--muted);
-  border: 1px solid var(--border);
-  white-space: nowrap;
 }
 
 .app-card h3 {
   font-size: 1.35rem;
-  margin-bottom: 0.35rem;
+  margin: 0;
 }
 
 .app-card h3 a {
