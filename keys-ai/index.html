@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keys AI — It's Decker LLC</title>
+  <meta name="description" content="Keys AI is an Android LLM chat app that lets you chat with models from OpenAI, OpenRouter, Anthropic, and DeepSeek using your own API keys.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Space+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="../styles.css">
+  <script>
+    (function () {
+      var saved = localStorage.getItem('itsdecker-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    })();
+  </script>
+</head>
+<body class="keysai">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">
+        <span class="brand-keys-tile" aria-hidden="true">
+          <img src="../assets/keys-ai-logo.png" alt="">
+        </span>
+        <span>Keys AI</span>
+      </a>
+      <div class="nav-group">
+        <nav aria-label="Keys AI">
+          <a href="../">It's Decker</a>
+          <a href="./" aria-current="page">Overview</a>
+          <a href="privacy/">Privacy</a>
+        </nav>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle color theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <a class="breadcrumb" href="../">← Back to It's Decker</a>
+
+        <div class="app-hero">
+          <div class="app-hero-mark app-hero-mark--keys">
+            <img src="../assets/keys-ai-logo.png" alt="Keys AI logo">
+          </div>
+          <div>
+            <h1>Keys AI</h1>
+            <p class="lead">An Android LLM chat app for chatting with models across providers using your own API keys.</p>
+          </div>
+        </div>
+
+        <p>Keys AI lets you add API keys from top providers—with <strong>OpenAI</strong>, <strong>OpenRouter</strong>, <strong>Anthropic</strong>, and <strong>DeepSeek</strong> supported—to unlock and explore the chat models available to you. You pay providers directly only for what you use rather than carrying another monthly subscription.</p>
+
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h3>Markdown formatting</h3>
+            <p>Model responses render with Markdown formatting for cleaner, easier reading on mobile.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Encrypted local storage</h3>
+            <p>Your chats and API keys are stored locally on your device inside an encrypted database.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Fresh model support</h3>
+            <p>New chat models are added as providers release them so you can compare capabilities in one place.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>How it's built</h2>
+          <p>Keys AI is developed as an independent side project to explore modern Android architecture and UI. Under the hood it uses Jetpack Compose, Navigation, Room, DataStore, Coroutines, Hilt, ViewModels, and Flows.</p>
+          <div class="tag-row">
+            <span class="tag">Jetpack Compose</span>
+            <span class="tag">Room</span>
+            <span class="tag">Hilt</span>
+            <span class="tag">Coroutines &amp; Flows</span>
+            <span class="tag">DataStore</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Legal &amp; Support</h2>
+          <ul>
+            <li><a href="privacy/">Privacy Policy</a> — how Keys AI stores API keys and chat data locally and handles optional diagnostics.</li>
+            <li>Support: <a href="mailto:itsdeckerllc@gmail.com">itsdeckerllc@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="studio-footer">
+    <div class="studio-footer-inner">
+      <span><a href="../">It's Decker LLC</a></span>
+      <div class="footer-links">
+        <a href="privacy/">Privacy Policy</a>
+        <a href="mailto:itsdeckerllc@gmail.com">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var current = document.documentElement.getAttribute('data-theme');
+        if (!current) {
+          current = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        var next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('itsdecker-theme', next);
+      });
+    })();
+  </script>
+</body>
+</html>
