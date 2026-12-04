@@ -10,7 +10,7 @@ Portfolio and app website for **It's Decker LLC**, hosted on GitHub Pages at `ht
 - `https://itsdecker.com/pastagain/terms/` (`pastagain/terms/index.html`) — Pastagain Terms of Service
 - `https://itsdecker.com/keys-ai/` (`keys-ai/index.html`) — Keys AI product page
 - `https://itsdecker.com/keys-ai/privacy/` (`keys-ai/privacy/index.html`) — Keys AI Privacy Policy
-- `https://itsdecker.com/keys-ai/terms/` (`keys-ai/terms/index.html`) — Keys AI Terms and Conditions
+- `https://itsdecker.com/keys-ai/terms/` (`keys-ai/terms/index.html`) — Keys AI Terms of Service
 
 ## Local preview
 
