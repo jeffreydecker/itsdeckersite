@@ -1,0 +1,204 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FeatureIcon from './FeatureIcon.astro';
+import PhoneFrame from './PhoneFrame.astro';
+import ScrollShowcase from './ScrollShowcase.astro';
+import type { AppData } from '../data/apps';
+import jeffreyPortrait from '../assets/jeffrey.jpg';
+
+interface Props {
+  app: AppData;
+}
+
+const { app } = Astro.props;
+const heroStep = app.steps[0];
+---
+
+<BaseLayout
+  title={`${app.name} | It's Decker LLC`}
+  description={app.heroSummary}
+  bodyClass={app.bodyClass}
+  brandHref={`/${app.slug}/`}
+  brandName={app.name}
+  brandIcon={app.icon}
+  navLabel={app.name}
+  navLinks={[
+    { href: '/', label: "It's Decker" },
+    { href: `/${app.slug}/`, label: 'Overview', current: true },
+    { href: `/${app.slug}/privacy/`, label: 'Privacy' },
+    { href: `/${app.slug}/terms/`, label: 'Terms' },
+  ]}
+  footerVariant="app"
+  appSlug={app.slug}
+>
+  <section class="product-hero">
+    <div class="container">
+      <div class="product-hero-grid">
+        <div>
+          <a class="breadcrumb" href="/">← All apps by It's Decker</a>
+
+          <div class="app-hero">
+            <div class="app-hero-mark">
+              <img src={app.icon} alt={`${app.name} app icon`} width="72" height="72" />
+            </div>
+            <div>
+              <div class="app-hero-title-row">
+                <h1>{app.name}</h1>
+                {app.storeUrl ? (
+                  <a
+                    class={`status-pill ${app.status === 'live' ? 'status-pill--live' : 'status-pill--soon'}`}
+                    href={app.storeUrl}
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    <span class="status-dot" aria-hidden="true"></span>
+                    {app.statusLabel}
+                  </a>
+                ) : (
+                  <span class={`status-pill ${app.status === 'live' ? 'status-pill--live' : 'status-pill--soon'}`}>
+                    <span class="status-dot" aria-hidden="true"></span>
+                    {app.statusLabel}
+                  </span>
+                )}
+              </div>
+              <p class="product-tagline">{app.tagline}</p>
+            </div>
+          </div>
+
+          <p class="product-summary">{app.heroSummary}</p>
+
+          <div class="product-actions">
+            {app.storeUrl ? (
+              <>
+                <a class="btn btn-primary" href={app.storeUrl} target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M3.609 1.814 13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92Zm10.89 10.893 2.302 2.302-10.937 6.333 8.635-8.635Zm3.199-3.198 2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491ZM5.864 2.658 16.8 8.99l-2.302 2.302-8.634-8.634Z" />
+                  </svg>
+                  <span>Get it on Google Play</span>
+                </a>
+                <a class="btn btn-ghost" href="#showcase">
+                  Take a quick tour
+                </a>
+              </>
+            ) : (
+              <a class="btn btn-primary" href="#showcase">
+                {app.status === 'live' ? 'Take a quick tour' : 'See how it works'}
+              </a>
+            )}
+            {app.status === 'coming-soon' && (
+              <a
+                class="btn btn-ghost"
+                href={`mailto:itsdeckerllc@gmail.com?subject=${encodeURIComponent(`${app.name} launch note`)}`}
+              >
+                Email for launch note
+              </a>
+            )}
+          </div>
+
+          <div class="pill-row">
+            {app.pills.map((pill) => (
+              <span class="pill">{pill}</span>
+            ))}
+          </div>
+        </div>
+
+        {heroStep && (
+          <div class="hero-phone-stage">
+            <div class="hero-phone-glow" aria-hidden="true"></div>
+            <div class="hero-phone-tilt">
+              <PhoneFrame
+                mockup={app.previewMockup}
+                screenshotLight={heroStep.screenshotLight}
+                screenshotDark={heroStep.screenshotDark}
+                screenshotAlt={heroStep.screenshotAlt}
+                hero={true}
+              />
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <ScrollShowcase
+    heading={app.showcaseHeading}
+    subheading={app.showcaseSub}
+    steps={app.steps}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>{app.bentoHeading}</h2>
+        <p class="section-sub">{app.bentoSub}</p>
+      </div>
+
+      <div class="bento-grid">
+        {app.bento.map((item) => (
+          <div class={`bento-card ${item.wide ? 'bento-card--wide' : ''}`}>
+            <span class="feature-icon" aria-hidden="true">
+              <FeatureIcon name={item.icon} />
+            </span>
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {app.makersNote && (
+    <section class="section">
+      <div class="container">
+        <div class="maker-note">
+          <div class="maker-avatar">
+            <Image src={jeffreyPortrait} alt="Portrait of Jeffrey Decker" width={120} height={120} />
+          </div>
+          <div class="maker-note-copy">
+            <h2>{app.makersNote.heading}</h2>
+            <p>{app.makersNote.body}</p>
+            <span class="maker-sig">Decker, It's Decker LLC</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="container">
+      <div class="trust-banner">
+        <div>
+          <h2>{app.privacyPledge.heading}</h2>
+          <p>{app.privacyPledge.body}</p>
+        </div>
+        <div class="trust-actions">
+          <a class="btn btn-primary" href={`/${app.slug}/privacy/`}>Privacy Policy</a>
+          <a class="btn btn-ghost" href={`/${app.slug}/terms/`}>Terms of Service</a>
+          <a class="btn btn-ghost" href="mailto:itsdeckerllc@gmail.com">Support</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Common questions</h2>
+      </div>
+      <div class="faq-list">
+        {app.faqs.map((faq) => (
+          <details class="faq-item">
+            <summary>
+              <span>{faq.question}</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </summary>
+            <div class="faq-answer">{faq.answer}</div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

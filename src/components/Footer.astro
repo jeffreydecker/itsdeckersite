@@ -1,0 +1,49 @@
+---
+interface FooterLink {
+  href: string;
+  label: string;
+  external?: boolean;
+}
+
+interface Props {
+  variant?: 'studio' | 'app';
+  appSlug?: string;
+}
+
+const { variant = 'studio', appSlug } = Astro.props;
+
+const links: FooterLink[] =
+  variant === 'app' && appSlug
+    ? [
+        { href: `/${appSlug}/privacy/`, label: 'Privacy Policy' },
+        { href: `/${appSlug}/terms/`, label: 'Terms of Service' },
+        { href: 'mailto:itsdeckerllc@gmail.com', label: 'Support' },
+      ]
+    : [
+        { href: '/pastagain/', label: 'Pastagain' },
+        { href: '/keys-ai/', label: 'Keys AI' },
+        { href: 'https://www.linkedin.com/in/jeffrey-decker-7582635b/', label: 'LinkedIn', external: true },
+        { href: 'mailto:itsdeckerllc@gmail.com', label: 'Email' },
+      ];
+---
+
+<footer class="studio-footer">
+  <div class="studio-footer-inner">
+    {variant === 'app' ? (
+      <span><a href="/">It's Decker LLC</a></span>
+    ) : (
+      <span>© 2026 It's Decker LLC</span>
+    )}
+    <div class="footer-links">
+      {links.map((link) => (
+        <a
+          href={link.href}
+          target={link.external ? '_blank' : undefined}
+          rel={link.external ? 'noopener' : undefined}
+        >
+          {link.label}
+        </a>
+      ))}
+    </div>
+  </div>
+</footer>

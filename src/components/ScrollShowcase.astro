@@ -1,0 +1,191 @@
+---
+import type { ScrollStep } from '../data/apps';
+import FeatureIcon from './FeatureIcon.astro';
+import PhoneFrame from './PhoneFrame.astro';
+
+interface Props {
+  heading: string;
+  subheading: string;
+  steps: ScrollStep[];
+}
+
+const { heading, subheading, steps } = Astro.props;
+---
+
+<section class="section scroll-showcase-section" id="showcase">
+  <div class="container">
+    <div class="section-head">
+      <h2>{heading}</h2>
+      <p class="section-sub">{subheading}</p>
+    </div>
+
+    <div class="scroll-stage" data-scroll-showcase>
+      <div class="scroll-steps">
+        {steps.map((step, index) => (
+          <article
+            class={`scroll-step ${index === 0 ? 'is-active' : ''}`}
+            data-step-trigger={index}
+            tabindex="0"
+          >
+            <div class="scroll-step-head">
+              <span class="feature-icon scroll-step-icon" aria-hidden="true">
+                <FeatureIcon name={step.icon} />
+              </span>
+              <span class="scroll-step-num">{step.num}</span>
+            </div>
+            <h3>{step.title}</h3>
+            <p>{step.description}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="scroll-sticky-col">
+        <div class="sticky-phone-card">
+          <div class="mobile-step-tabs" role="tablist" aria-label="App feature screens">
+            {steps.map((step, index) => (
+              <button
+                type="button"
+                role="tab"
+                class={`mobile-step-tab ${index === 0 ? 'is-active' : ''}`}
+                aria-selected={index === 0 ? 'true' : 'false'}
+                data-step-tab={index}
+              >
+                {step.num}
+              </button>
+            ))}
+          </div>
+
+          <div class="sticky-screen-stack">
+            {steps.map((step, index) => (
+              <div
+                class={`showcase-slide ${index === 0 ? 'is-active' : ''}`}
+                data-step-slide={index}
+                data-caption={step.caption}
+                data-title={step.title}
+                data-description={step.description}
+              >
+                <div style="display:flex;justify-content:center;">
+                  <PhoneFrame
+                    mockup={step.mockup}
+                    screenshotLight={step.screenshotLight}
+                    screenshotDark={step.screenshotDark}
+                    screenshotAlt={step.screenshotAlt}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div class="sticky-caption" data-showcase-caption>
+            {steps[0]?.caption}
+          </div>
+
+          <div class="showcase-dots" aria-label="Screen selector">
+            {steps.map((step, index) => (
+              <button
+                type="button"
+                class={`showcase-dot ${index === 0 ? 'is-active' : ''}`}
+                aria-label={`Show step ${step.num}: ${step.title}`}
+                aria-pressed={index === 0 ? 'true' : 'false'}
+                data-step-dot={index}
+              />
+            ))}
+          </div>
+
+          <div class="mobile-step-panel" data-mobile-panel>
+            <h3 data-mobile-title>{steps[0]?.title}</h3>
+            <p data-mobile-desc>{steps[0]?.description}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    var roots = document.querySelectorAll('[data-scroll-showcase]');
+    roots.forEach(function (root) {
+      var triggers = Array.from(root.querySelectorAll('[data-step-trigger]'));
+      var slides = Array.from(root.querySelectorAll('[data-step-slide]'));
+      var dots = Array.from(root.querySelectorAll('[data-step-dot]'));
+      var tabs = Array.from(root.querySelectorAll('[data-step-tab]'));
+      var captionEl = root.querySelector('[data-showcase-caption]');
+      var mobileTitleEl = root.querySelector('[data-mobile-title]');
+      var mobileDescEl = root.querySelector('[data-mobile-desc]');
+      var currentIndex = 0;
+
+      function setActive(index) {
+        if (index < 0 || index >= slides.length) return;
+        currentIndex = index;
+
+        triggers.forEach(function (el, i) {
+          el.classList.toggle('is-active', i === index);
+        });
+        slides.forEach(function (el, i) {
+          el.classList.toggle('is-active', i === index);
+        });
+        dots.forEach(function (el, i) {
+          el.classList.toggle('is-active', i === index);
+          el.setAttribute('aria-pressed', i === index ? 'true' : 'false');
+        });
+        tabs.forEach(function (el, i) {
+          el.classList.toggle('is-active', i === index);
+          el.setAttribute('aria-selected', i === index ? 'true' : 'false');
+        });
+
+        var activeSlide = slides[index];
+        if (activeSlide) {
+          if (captionEl) captionEl.textContent = activeSlide.getAttribute('data-caption') || '';
+          if (mobileTitleEl) mobileTitleEl.textContent = activeSlide.getAttribute('data-title') || '';
+          if (mobileDescEl) mobileDescEl.textContent = activeSlide.getAttribute('data-description') || '';
+        }
+      }
+
+      triggers.forEach(function (el, i) {
+        el.addEventListener('click', function () {
+          setActive(i);
+        });
+        el.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            setActive(i);
+          }
+        });
+      });
+
+      dots.forEach(function (el, i) {
+        el.addEventListener('click', function () {
+          setActive(i);
+        });
+      });
+
+      tabs.forEach(function (el, i) {
+        el.addEventListener('click', function () {
+          setActive(i);
+        });
+      });
+
+      if ('IntersectionObserver' in window) {
+        var mq = window.matchMedia('(min-width: 901px)');
+        var observer = new IntersectionObserver(
+          function (entries) {
+            if (!mq.matches) return;
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                var idx = Number(entry.target.getAttribute('data-step-trigger'));
+                if (!Number.isNaN(idx) && idx !== currentIndex) {
+                  setActive(idx);
+                }
+              }
+            });
+          },
+          { rootMargin: '-32% 0px -48% 0px', threshold: 0.05 }
+        );
+        triggers.forEach(function (el) {
+          observer.observe(el);
+        });
+      }
+    });
+  })();
+</script>

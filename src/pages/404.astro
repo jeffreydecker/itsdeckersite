@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page not found | It's Decker LLC"
+  description="Looks like that page moved or doesn't exist."
+  navLinks={[
+    { href: '/pastagain/', label: 'Pastagain' },
+    { href: '/keys-ai/', label: 'Keys AI' },
+  ]}
+>
+  <div class="wrap">
+    <span class="eyebrow">404</span>
+    <h1>Page not found</h1>
+    <p class="lead">Looks like that page moved or doesn't exist.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/">Back to It's Decker</a>
+      <a class="btn btn-ghost" href="/pastagain/">Pastagain</a>
+      <a class="btn btn-ghost" href="/keys-ai/">Keys AI</a>
+    </div>
+  </div>
+</BaseLayout>
