@@ -1,0 +1,337 @@
+---
+import type { MockupVariant } from '../data/apps';
+
+interface Props {
+  variant: MockupVariant;
+  compact?: boolean;
+}
+
+const { variant, compact = false } = Astro.props;
+---
+
+{variant === 'keys-chat' && (
+  <div class="ui-screen">
+    <div class="ui-topbar">
+      <span>Keys AI</span>
+      <span class="ui-chip">Claude Sonnet 5.5 · Anthropic</span>
+    </div>
+    <div class="ui-bubble ui-bubble--user">
+      Give me a 2-day Kyoto itinerary with great coffee stops.
+    </div>
+    <div class="ui-bubble ui-bubble--ai">
+      <strong>Day 1: Higashiyama</strong><br />
+      Start early at Kiyomizu-dera, grab a pour-over at Weekenders Coffee, and stroll Gion before sunset.
+    </div>
+    {!compact && (
+      <>
+        <div class="ui-bubble ui-bubble--user">
+          Can you put the coffee spots in a quick table?
+        </div>
+        <div class="ui-bubble ui-bubble--ai">
+          <strong>Day 1</strong>: Weekenders Coffee (pour-over)<br />
+          <strong>Day 2</strong>: Kurasu Kyoto (espresso)
+        </div>
+        <div class="ui-composer">
+          <span>Chat with Claude Sonnet 5.5…</span>
+          <span class="ui-send-dot">↑</span>
+        </div>
+      </>
+    )}
+  </div>
+)}
+
+{variant === 'keys-providers' && (
+  <div class="ui-screen">
+    <div class="ui-topbar">
+      <span>Your Keys</span>
+      <span class="ui-chip">BYOK</span>
+    </div>
+    <div class="ui-card ui-card--accent">
+      <div class="ui-card-title">
+        <span>Anthropic</span>
+        <span class="ui-chip">Default</span>
+      </div>
+      <div class="ui-card-sub">Work · sk-ant-••••18c0 · View usage</div>
+    </div>
+    <div class="ui-card">
+      <div class="ui-card-title">
+        <span>OpenAI</span>
+        <span class="ui-chip ui-chip--muted">2 keys</span>
+      </div>
+      <div class="ui-card-sub">Personal · sk-proj-••••94a2</div>
+    </div>
+    <div class="ui-card">
+      <div class="ui-card-title">
+        <span>DeepSeek</span>
+        <span class="ui-chip ui-chip--muted">Connected</span>
+      </div>
+      <div class="ui-card-sub">Direct · sk-••••7f31</div>
+    </div>
+    <div class="ui-card">
+      <div class="ui-card-title">
+        <span>OpenRouter</span>
+        <span class="ui-chip ui-chip--muted">Connected</span>
+      </div>
+      <div class="ui-card-sub">Multi-provider · sk-or-••••3b19</div>
+    </div>
+  </div>
+)}
+
+{variant === 'keys-models' && (
+  <div class="ui-screen">
+    <div class="ui-topbar">
+      <span>Choose Your Model</span>
+      <span class="ui-chip">4 providers</span>
+    </div>
+    <div class="ui-search">
+      <span>⌕</span>
+      <span>Search models…</span>
+    </div>
+    <div class="ui-card ui-card--accent">
+      <div class="ui-card-title">
+        <span>★ Claude Sonnet 5.5</span>
+        <span class="ui-chip">Favorite</span>
+      </div>
+      <div class="ui-card-sub">Anthropic</div>
+    </div>
+    <div class="ui-card">
+      <div class="ui-card-title">
+        <span>★ GPT-6.2 Sol</span>
+        <span class="ui-chip ui-chip--muted">OpenAI</span>
+      </div>
+      <div class="ui-card-sub">OpenAI</div>
+    </div>
+    <div class="ui-card">
+      <div class="ui-card-title">
+        <span>Gemini 4 Argon</span>
+        <span class="ui-chip ui-chip--muted">OpenRouter</span>
+      </div>
+      <div class="ui-card-sub">Also: DeepSeek V4 Pro, Mistral, Qwen, Grok</div>
+    </div>
+  </div>
+)}
+
+{variant === 'keys-privacy' && (
+  <div class="ui-screen">
+    <div class="ui-topbar">
+      <span>Local Storage</span>
+      <span class="ui-chip">Encrypted</span>
+    </div>
+    <div class="ui-card ui-card--accent">
+      <div class="ui-card-title">
+        <span>Encrypted on device</span>
+        <span class="ui-chip">Private</span>
+      </div>
+      <div class="ui-card-sub">API keys and chat history stay encrypted locally</div>
+    </div>
+    <div class="ui-card">
+      <div class="ui-card-title">
+        <span>Direct to providers</span>
+        <span class="ui-chip ui-chip--muted">HTTPS</span>
+      </div>
+      <div class="ui-card-sub">Requests go straight to your chosen AI provider</div>
+    </div>
+    <div class="ui-card">
+      <div class="ui-card-title">
+        <span>No cloud sync</span>
+        <span class="ui-chip ui-chip--muted">Local</span>
+      </div>
+      <div class="ui-card-sub">Your keys and chats stay off cloud backups</div>
+    </div>
+    <div class="ui-card">
+      <div class="ui-card-title">
+        <span>Clear data anytime</span>
+        <span class="ui-chip ui-chip--muted">Control</span>
+      </div>
+      <div class="ui-card-sub">Remove chats or keys whenever you like</div>
+    </div>
+  </div>
+)}
+
+{variant === 'keys-markdown' && (
+  <div class="ui-screen">
+    <div class="ui-topbar">
+      <span>Pour-over Guide</span>
+      <span class="ui-chip">Markdown</span>
+    </div>
+    <div class="ui-bubble ui-bubble--user">
+      Compare V60 vs Chemex ratios + a quick timer snippet
+    </div>
+    <div class="ui-bubble ui-bubble--ai ui-md">
+      <div class="ui-md-h">Brew ratio comparison</div>
+      <table class="ui-md-table">
+        <thead>
+          <tr>
+            <th>Brewer</th>
+            <th>Ratio</th>
+            <th>Grind</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>V60</td>
+            <td>1:16</td>
+            <td>Med-fine</td>
+          </tr>
+          <tr>
+            <td>Chemex</td>
+            <td>1:15</td>
+            <td>Med-coarse</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="ui-md-code">bloom(45g, "45s") -&gt; pour(250g)</div>
+    </div>
+    <div class="ui-composer">
+      <span>Reply or ask a follow-up…</span>
+      <span class="ui-send-dot">↑</span>
+    </div>
+  </div>
+)}
+
+{variant === 'pastagain-capture' && (
+  <div class="ui-screen">
+    <div class="ui-topbar">
+      <span>Save to Pastagain</span>
+      <span class="ui-chip">Share sheet</span>
+    </div>
+    <div class="ui-card ui-card--accent">
+      <div class="ui-card-title">
+        <span>Selected text</span>
+        <span class="ui-chip">1 tap</span>
+      </div>
+      <div class="ui-card-sub">“Design is not just what it looks like. Save the idea before it slips away.”</div>
+    </div>
+    <div class="ui-card">
+      <div class="ui-card-title">
+        <span>Attached link</span>
+        <span class="ui-chip ui-chip--muted">Optional</span>
+      </div>
+      <div class="ui-card-sub">itsdecker.com/notes/typography</div>
+    </div>
+    <div class="ui-card">
+      <div class="ui-card-title">
+        <span>Saved without folders</span>
+        <span class="ui-chip ui-chip--muted">Instant</span>
+      </div>
+      <div class="ui-card-sub">Ready to copy or edit anytime in your Pantry.</div>
+    </div>
+    <div class="ui-composer">
+      <span>Saved to Pantry ✓</span>
+      <span class="ui-send-dot">✓</span>
+    </div>
+  </div>
+)}
+
+{variant === 'pastagain-pantry' && (
+  <div class="ui-screen">
+    <div class="ui-topbar">
+      <span>Pantry</span>
+      <span class="ui-chip">Tap to copy</span>
+    </div>
+    <div class="ui-search">
+      <span>⌕</span>
+      <span>Search clips, notes, links…</span>
+    </div>
+    <div class="ui-card ui-card--accent">
+      <div class="ui-card-title">
+        <span>Gift idea for Mom ★</span>
+        <span class="ui-chip">2m ago</span>
+      </div>
+      <div class="ui-card-sub">Ceramic pour-over kettle from that shop in Portland</div>
+    </div>
+    <div class="ui-card">
+      <div class="ui-card-title">
+        <span>SQLCipher Android docs</span>
+        <span class="ui-chip ui-chip--muted">Link</span>
+      </div>
+      <div class="ui-card-sub">developer.android.com/privacy-and-security</div>
+    </div>
+    {!compact && (
+      <div class="ui-card">
+        <div class="ui-card-title">
+          <span>Sunday pasta dough</span>
+          <span class="ui-chip ui-chip--muted">Markdown</span>
+        </div>
+        <div class="ui-card-sub">300g 00 flour · 3 eggs · pinch of salt</div>
+      </div>
+    )}
+  </div>
+)}
+
+{variant === 'pastagain-markdown' && (
+  <div class="ui-screen">
+    <div class="ui-topbar">
+      <span>Sunday Trip Notes</span>
+      <span class="ui-chip">Markdown</span>
+    </div>
+    <div class="ui-card">
+      <div class="ui-card-title">
+        <span>Packing to-do list</span>
+        <span class="ui-chip ui-chip--muted">H2</span>
+      </div>
+      <div class="ui-check-row">
+        <span class="ui-checkbox ui-checkbox--done">✓</span>
+        <span>USB-C charger &amp; battery bank</span>
+      </div>
+      <div class="ui-check-row">
+        <span class="ui-checkbox ui-checkbox--done">✓</span>
+        <span>Film camera + 2 rolls Portra</span>
+      </div>
+      <div class="ui-check-row">
+        <span class="ui-checkbox"></span>
+        <span>Download offline trail map</span>
+      </div>
+    </div>
+    <div class="ui-card ui-card--accent">
+      <div class="ui-card-title">
+        <span>Formatted notes</span>
+        <span class="ui-chip">Rich text</span>
+      </div>
+      <div class="ui-card-sub">
+        <strong>Bold</strong>, <em>italics</em>, bullet lists, and clean links rendered directly from Markdown.
+      </div>
+    </div>
+    <div class="ui-composer">
+      <span>- [ ] Add another item…</span>
+      <span class="ui-send-dot">✎</span>
+    </div>
+  </div>
+)}
+
+{variant === 'pastagain-backups' && (
+  <div class="ui-screen">
+    <div class="ui-topbar">
+      <span>Backups &amp; Privacy</span>
+      <span class="ui-chip">Your device</span>
+    </div>
+    <div class="ui-card ui-card--accent">
+      <div class="ui-card-title">
+        <span>Background clipboard</span>
+        <span class="ui-chip">Never read</span>
+      </div>
+      <div class="ui-card-sub">Zero silent sniffing. Only explicit saves.</div>
+    </div>
+    <div class="ui-card">
+      <div class="ui-card-title">
+        <span>Auto folder backup</span>
+        <span class="ui-toggle"></span>
+      </div>
+      <div class="ui-card-sub">Keeps newest 7 backups in /Backups/Pastagain</div>
+    </div>
+    <div class="ui-card">
+      <div class="ui-card-title">
+        <span>Manual JSON export</span>
+        <span class="ui-chip ui-chip--muted">Export</span>
+      </div>
+      <div class="ui-card-sub">142 noodles · 100% offline &amp; portable</div>
+    </div>
+    <div class="ui-card">
+      <div class="ui-card-title">
+        <span>Help improve Pastagain</span>
+        <span class="ui-toggle ui-toggle--off"></span>
+      </div>
+      <div class="ui-card-sub">Off by default · Opt-in only</div>
+    </div>
+  </div>
+)}

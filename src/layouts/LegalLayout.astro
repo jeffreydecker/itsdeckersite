@@ -1,0 +1,58 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  bodyClass: 'keysai' | 'pastagain';
+  appName: string;
+  appSlug: 'keys-ai' | 'pastagain';
+  appIcon: string;
+  currentPage: 'privacy' | 'terms';
+}
+
+const { title, description, bodyClass, appName, appSlug, appIcon, currentPage } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+  </head>
+  <body class={`${bodyClass} doc-page`}>
+    <div class="wrap">
+      <header class="site-header">
+        <a class="brand" href={`/${appSlug}/`}>
+          <img class="brand-app-icon" src={appIcon} alt="" width="30" height="30" />
+          <span>{appName}</span>
+        </a>
+        <nav aria-label={appName}>
+          <a href={`/${appSlug}/`}>Overview</a>
+          <a href={`/${appSlug}/privacy/`} aria-current={currentPage === 'privacy' ? 'page' : undefined}>
+            Privacy Policy
+          </a>
+          <a href={`/${appSlug}/terms/`} aria-current={currentPage === 'terms' ? 'page' : undefined}>
+            Terms of Service
+          </a>
+        </nav>
+      </header>
+
+      <main>
+        <slot />
+      </main>
+
+      <footer class="site-footer">
+        <span><a href="/">It's Decker LLC</a></span>
+        <span><a href={`/${appSlug}/`}>{appName}</a></span>
+        {currentPage === 'privacy' ? (
+          <span><a href={`/${appSlug}/terms/`}>Terms of Service</a></span>
+        ) : (
+          <span><a href={`/${appSlug}/privacy/`}>Privacy Policy</a></span>
+        )}
+      </footer>
+    </div>
+  </body>
+</html>
