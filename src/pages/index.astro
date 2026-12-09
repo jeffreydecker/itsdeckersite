@@ -78,17 +78,16 @@ import jeffreyPortrait from '../assets/jeffrey.jpg';
               )}
             </div>
 
-            <a
+            <div
               class={`app-card-peek app-card-peek--${app.slug}`}
-              href={`/${app.slug}/`}
-              aria-label={`Preview ${app.name}`}
+              aria-hidden="true"
             >
               <div class={`app-card-peek-phone ${app.bodyClass}`}>
                 <div class="app-card-peek-screen" style="background: var(--surface);">
                   <AppScreenMockup variant={app.previewMockup} compact={true} />
                 </div>
               </div>
-            </a>
+            </div>
 
             <p>{app.homeSummary}</p>
 
@@ -99,7 +98,7 @@ import jeffreyPortrait from '../assets/jeffrey.jpg';
             </div>
 
             <div class="app-card-foot">
-              <a href={`/${app.slug}/`}>Explore {app.name} →</a>
+              <span class="app-card-cta" aria-hidden="true">Explore {app.name} →</span>
               <div class="sub-links">
                 {app.storeUrl && (
                   <a href={app.storeUrl} target="_blank" rel="noopener">
